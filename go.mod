@@ -1,4 +1,4 @@
-module github.com/plate/origin
+module github.com/plate-platform/origin-api
 
 go 1.23.0
 
@@ -76,4 +76,4 @@ require (
 	gopkg.in/warnings.v0 v0.1.2 // indirect
 )
 
-replace github.com/plate/plate-auth => ../plate-auth
+replace github.com/plate-platform/plate-auth-common => ../plate-auth

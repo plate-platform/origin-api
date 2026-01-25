@@ -8,8 +8,8 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/plate/origin/internal/config"
-	"github.com/plate/origin/internal/models"
+	"github.com/plate-platform/origin-api/internal/config"
+	"github.com/plate-platform/origin-api/internal/models"
 )
 
 // SupabaseClient handles all Supabase REST API interactions for infrastructure service

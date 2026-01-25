@@ -7,11 +7,11 @@ import (
 	"github.com/danielgtaylor/huma/v2"
 	"github.com/danielgtaylor/huma/v2/adapters/humagin"
 	"github.com/gin-gonic/gin"
-	"github.com/plate/origin/internal/config"
-	"github.com/plate/origin/internal/database"
-	"github.com/plate/origin/internal/services"
-	"github.com/plate/plate-auth/auth"
-	"github.com/plate/plate-auth/permissions"
+	"github.com/plate-platform/origin-api/internal/config"
+	"github.com/plate-platform/origin-api/internal/database"
+	"github.com/plate-platform/origin-api/internal/services"
+	"github.com/plate-platform/plate-auth-common/auth"
+	"github.com/plate-platform/plate-auth-common/permissions"
 )
 
 type Server struct {

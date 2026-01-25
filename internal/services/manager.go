@@ -8,9 +8,9 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/plate/origin/internal/config"
-	"github.com/plate/origin/internal/database"
-	"github.com/plate/origin/internal/models"
+	"github.com/plate-platform/origin-api/internal/config"
+	"github.com/plate-platform/origin-api/internal/database"
+	"github.com/plate-platform/origin-api/internal/models"
 	"gopkg.in/yaml.v3"
 )
 

@@ -18,7 +18,7 @@ import (
 	"github.com/go-git/go-git/v5/plumbing/object"
 	githttp "github.com/go-git/go-git/v5/plumbing/transport/http"
 	"github.com/golang-jwt/jwt/v5"
-	"github.com/plate/origin/internal/config"
+	"github.com/plate-platform/origin-api/internal/config"
 )
 
 // GitService handles Git operations for GitOps automation

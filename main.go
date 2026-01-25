@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/plate/origin/cmd"
+	"github.com/plate-platform/origin-api/cmd"
 )
 
 func main() {

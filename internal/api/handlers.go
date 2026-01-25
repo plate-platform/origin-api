@@ -4,7 +4,7 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
-	"github.com/plate/origin/internal/models"
+	"github.com/plate-platform/origin-api/internal/models"
 )
 
 // handleListPlatforms returns all platforms

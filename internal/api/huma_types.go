@@ -1,6 +1,6 @@
 package api
 
-import "github.com/plate/origin/internal/models"
+import "github.com/plate-platform/origin-api/internal/models"
 
 // ===== Request/Response Types for Huma =====
 // These types define the API schema and will automatically generate OpenAPI docs

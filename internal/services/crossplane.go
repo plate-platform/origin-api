@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/plate/origin/internal/models"
+	"github.com/plate-platform/origin-api/internal/models"
 	"gopkg.in/yaml.v3"
 )
 

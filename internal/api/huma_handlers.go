@@ -5,8 +5,8 @@ import (
 
 	"github.com/danielgtaylor/huma/v2"
 	"github.com/gin-gonic/gin"
-	"github.com/plate/origin/internal/models"
-	"github.com/plate/plate-auth/permissions"
+	"github.com/plate-platform/origin-api/internal/models"
+	"github.com/plate-platform/plate-auth-common/permissions"
 )
 
 // checkPermission verifies the user has the required permission
