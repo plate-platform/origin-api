@@ -1,0 +1,89 @@
+package cmd
+
+import (
+	"context"
+	"fmt"
+	"net/http"
+	"os"
+	"os/signal"
+	"syscall"
+	"time"
+
+	"github.com/plate/origin/internal/api"
+	"github.com/plate/origin/internal/config"
+	"github.com/plate/origin/internal/database"
+	"github.com/plate/origin/internal/services"
+	"github.com/spf13/cobra"
+)
+
+// serveCmd represents the serve command
+var serveCmd = &cobra.Command{
+	Use:   "serve",
+	Short: "Start the Infrastructure API server",
+	Long: `Start the Infrastructure API server to handle environment provisioning requests.
+This will start the HTTP server and initialize all required services including
+GitOps automation for Crossplane manifests.`,
+	Run: func(cmd *cobra.Command, args []string) {
+		cfg := config.Load()
+
+		// Initialize Supabase client
+		db, err := database.NewSupabaseClient(cfg.Supabase)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "Warning: Failed to initialize Supabase client: %v\n", err)
+			fmt.Println("Platform status tracking will be disabled")
+			db = &database.SupabaseClient{} // Empty client - operations will be no-ops
+		} else if db.IsEnabled() {
+			fmt.Println("Supabase client initialized for platform status tracking")
+		} else {
+			fmt.Println("Supabase is disabled - using in-memory status tracking")
+		}
+
+		// Initialize service manager
+		serviceManager := services.NewManager(cfg, db)
+
+		// Initialize services
+		if err := serviceManager.Initialize(); err != nil {
+			fmt.Fprintf(os.Stderr, "Failed to initialize services: %v\n", err)
+			os.Exit(1)
+		}
+
+		// Initialize API server
+		server := api.NewServer(cfg, serviceManager, db)
+
+		// Start server
+		srv := &http.Server{
+			Addr:    ":" + cfg.Port,
+			Handler: server.Router(),
+		}
+
+		// Graceful shutdown
+		go func() {
+			if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
+				fmt.Fprintf(os.Stderr, "Failed to start server: %v\n", err)
+				os.Exit(1)
+			}
+		}()
+
+		fmt.Printf("Infrastructure service started on port %s\n", cfg.Port)
+
+		// Wait for interrupt signal to gracefully shutdown
+		quit := make(chan os.Signal, 1)
+		signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
+		<-quit
+
+		fmt.Println("Shutting down server...")
+
+		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+		defer cancel()
+
+		if err := srv.Shutdown(ctx); err != nil {
+			fmt.Fprintf(os.Stderr, "Server forced to shutdown: %v\n", err)
+		}
+
+		fmt.Println("Server exited")
+	},
+}
+
+func init() {
+	rootCmd.AddCommand(serveCmd)
+}
