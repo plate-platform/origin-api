@@ -143,6 +143,15 @@ func (s *Server) API() huma.API {
 func (s *Server) setupRoutes() {
 	// Register all Huma operations with OpenAPI documentation
 
+	huma.Register(s.api, huma.Operation{
+		OperationID: "get-features",
+		Method:      "GET",
+		Path:        "/api/v1/features",
+		Summary:     "Get Features",
+		Description: "Returns feature flags and tier information for this service",
+		Tags:        []string{"Features"},
+	}, s.HumaGetFeatures)
+
 	// Health check
 	huma.Register(s.api, huma.Operation{
 		OperationID: "health-check",
