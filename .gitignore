@@ -1,1 +1,5 @@
 /origin
+
+# never commit private keys or env files
+*.pem
+.env

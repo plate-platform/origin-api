@@ -53,7 +53,7 @@ supabase:
   enabled: true
   url: "https://zfcgtfbmqotslufvaaae.supabase.co"
   anon_key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpmY2d0ZmJtcW90c2x1ZnZhYWFlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjkyOTk1NjMsImV4cCI6MjA4NDg3NTU2M30.5F43Rh1XA9a0l-jIMCZl2J-1TkG7JQ6V-oxwTKn3nlM"
-  service_key: "sb_secret_tZfR-uBPKYpJql0pepfV1g_iLZr19Vj"
+  service_key: ""  # set via SUPABASE_SERVICE_KEY env var
   # Database connection (for direct PostgreSQL access if needed)
   db_host: "db.zfcgtfbmqotslufvaaae.supabase.co"
   db_port: "5432"
